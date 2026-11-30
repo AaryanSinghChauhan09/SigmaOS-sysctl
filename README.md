@@ -1,0 +1,26 @@
+# SigmaOS-sysctl
+
+Kernel runtime parameter management for SigmaOS — set, persist, and validate sysctl-style parameters.
+
+## Features
+
+- **Parameter Store**: Dotted-name parameters (`net.ipv4.ip_forward`, `kernel.hostname`)
+- **Type Validation**: String, integer, boolean with optional bounds
+- **Persistence**: Parameters marked persistent are applied at boot
+- **Prefix Listing**: Filter parameters by namespace prefix
+- **JSON State**: `$XDG_STATE_HOME/sigmaos/sysctl.json`
+
+## CLI
+
+```
+sigmaos-sysctl get <name>
+sigmaos-sysctl set <name> <value>
+sigmaos-sysctl list [prefix]
+sigmaos-sysctl remove <name>
+sigmaos-sysctl path
+```
+
+## See Also
+
+- [SigmaOS-system-services](https://github.com/AaryanSinghChauhan09/SigmaOS-system-services)
+- [SigmaOS-privilege-manager](https://github.com/AaryanSinghChauhan09/SigmaOS-privilege-manager)
