@@ -1,3 +1,4 @@
+use sigmaos_sysctl::conf::{load_merged, parse_conf, proc_path, read_proc, write_proc};
 use sigmaos_sysctl::SysctlManager;
 use std::path::PathBuf;
 use std::process;
@@ -18,6 +19,11 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         eprintln!("  list [prefix]           List parameters");
         eprintln!("  remove <name>           Remove parameter");
         eprintln!("  path                    Show config path");
+        eprintln!("  proc-get <name>         Read live /proc/sys value");
+        eprintln!("  proc-set <name> <val>   Write live /proc/sys value");
+        eprintln!("  conf-parse <file>       Parse a sysctl.conf-format file");
+        eprintln!("  conf-list [dir]         Merged sysctl.d + /etc/sysctl.conf view");
+        eprintln!("  apply [dir]             Apply merged config to /proc/sys");
         process::exit(1);
     }
 
@@ -49,9 +55,13 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         "list" => {
             let prefix = args.get(2).map(|s| s.as_str());
             for p in manager.list(prefix) {
-                println!("{} = {} ({:?}{})",
-                    p.name, p.value, p.param_type,
-                    if p.persistent { "" } else { ", transient" });
+                println!(
+                    "{} = {} ({:?}{})",
+                    p.name,
+                    p.value,
+                    p.param_type,
+                    if p.persistent { "" } else { ", transient" }
+                );
             }
         }
         "remove" => {
@@ -68,6 +78,75 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             }
         }
         "path" => println!("{}", config_path().display()),
+        "proc-get" => {
+            if args.len() < 3 {
+                eprintln!("Usage: {} proc-get <name>", args[0]);
+                process::exit(1);
+            }
+            match read_proc(&args[2]) {
+                Ok(v) => println!("{}", v),
+                Err(e) => {
+                    eprintln!("{}: {e}", args[2]);
+                    process::exit(1);
+                }
+            }
+        }
+        "proc-set" => {
+            if args.len() < 4 {
+                eprintln!("Usage: {} proc-set <name> <value>", args[0]);
+                process::exit(1);
+            }
+            if let Err(e) = write_proc(&args[2], &args[3]) {
+                eprintln!("{}: {e}", args[2]);
+                process::exit(1);
+            }
+            println!("{} = {}", args[2], args[3]);
+        }
+        "conf-parse" => {
+            if args.len() < 3 {
+                eprintln!("Usage: {} conf-parse <file>", args[0]);
+                process::exit(1);
+            }
+            let text = std::fs::read_to_string(&args[2])?;
+            for (k, v) in parse_conf(&text)? {
+                println!("{k} = {v}");
+            }
+        }
+        "conf-list" => {
+            let dir = args.get(2).map(String::as_str).unwrap_or("/etc/sysctl.d");
+            let merged = load_merged(
+                std::path::Path::new(dir),
+                std::path::Path::new("/etc/sysctl.conf"),
+            )?;
+            for (k, v) in merged {
+                println!("{k} = {v}");
+            }
+        }
+        "apply" => {
+            let dir = args.get(2).map(String::as_str).unwrap_or("/etc/sysctl.d");
+            let merged = load_merged(
+                std::path::Path::new(dir),
+                std::path::Path::new("/etc/sysctl.conf"),
+            )?;
+            let mut ok = 0;
+            let mut failed = 0;
+            for (k, v) in &merged {
+                match write_proc(k, v) {
+                    Ok(()) => {
+                        println!("{k} = {v}");
+                        ok += 1;
+                    }
+                    Err(e) => {
+                        eprintln!("{k}: {e} (path {})", proc_path(k).display());
+                        failed += 1;
+                    }
+                }
+            }
+            eprintln!("applied {ok}, failed {failed}");
+            if failed > 0 {
+                process::exit(1);
+            }
+        }
         _ => {
             eprintln!("Unknown command: {}", args[1]);
             process::exit(1);

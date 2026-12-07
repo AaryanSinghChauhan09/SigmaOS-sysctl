@@ -8,6 +8,8 @@
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
 use std::fs;
+pub mod conf;
+
 use std::path::PathBuf;
 use thiserror::Error;
 
@@ -194,7 +196,7 @@ impl SysctlConfig {
     pub fn list(&self, prefix: Option<&str>) -> Vec<&SysctlParam> {
         self.params
             .values()
-            .filter(|p| prefix.map_or(true, |pre| p.name.starts_with(pre)))
+            .filter(|p| prefix.is_none_or(|pre| p.name.starts_with(pre)))
             .collect()
     }
 
@@ -225,7 +227,10 @@ impl SysctlManager {
         } else {
             SysctlConfig::new()
         };
-        Ok(Self { config, config_path })
+        Ok(Self {
+            config,
+            config_path,
+        })
     }
 
     /// Persists configuration to disk.
@@ -356,7 +361,8 @@ mod tests {
 
     #[test]
     fn test_remove_param() {
-        let mut manager = SysctlManager::new(PathBuf::from("/tmp/nonexistent-sysctl-test.json")).unwrap();
+        let mut manager =
+            SysctlManager::new(PathBuf::from("/tmp/nonexistent-sysctl-test.json")).unwrap();
         manager.set("x.y", "1").unwrap();
         assert!(manager.remove("x.y"));
         assert!(!manager.remove("x.y"));
