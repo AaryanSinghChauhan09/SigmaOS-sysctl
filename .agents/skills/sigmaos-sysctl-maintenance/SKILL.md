@@ -1,6 +1,6 @@
 ---
 name: sigmaos-sysctl-maintenance
-description: Maintain SigmaOS-sysctl (system): Kernel runtime parameter management
+description: "Maintain SigmaOS-sysctl (system): Kernel runtime parameter management"
 ---
 
 # SigmaOS-sysctl Maintenance & Parity Skill
