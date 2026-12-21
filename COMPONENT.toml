@@ -7,3 +7,6 @@ category = "system"
 provides = ["sysctl", "kernel-params"]
 depends = []
 entrypoint = "sigmaos-sysctl"
+
+[maturity]
+status = "implemented"
