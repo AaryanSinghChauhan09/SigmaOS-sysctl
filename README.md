@@ -22,5 +22,5 @@ sigmaos-sysctl path
 
 ## See Also
 
-- [SigmaOS-system-services](https://github.com/AaryanSinghChauhan09/SigmaOS-system-services)
-- [SigmaOS-privilege-manager](https://github.com/AaryanSinghChauhan09/SigmaOS-privilege-manager)
+- [SigmaOS-system-services](https://github.com/AaryanSinghChauhan09/SigmaOS-system-services) — system-services — SysV init script catalog and status
+- [SigmaOS-privilege-manager](https://github.com/AaryanSinghChauhan09/SigmaOS-privilege-manager) — SigmaOS privilege manager for sudo/doas-like privilege escalation
