@@ -8,5 +8,9 @@ provides = ["sysctl", "kernel-params"]
 depends = []
 entrypoint = "sigmaos-sysctl"
 
+[contract]
+provides = ["sigmaos-sysctl"]
+depends_on = []
+
 [maturity]
 status = "implemented"

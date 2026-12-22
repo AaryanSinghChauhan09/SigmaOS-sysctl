@@ -6,7 +6,7 @@ Kernel runtime parameter management
 
 SigmaOS-sysctl is a SigmaOS component. **Category:** system
 
-**Provides:** (none declared)
+**Provides:** `sigmaos-sysctl`
 
 **Depends on:** (none)
 
