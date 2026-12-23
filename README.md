@@ -20,6 +20,13 @@ sigmaos-sysctl remove <name>
 sigmaos-sysctl path
 ```
 
+## Build & Test
+
+```sh
+cargo build
+cargo test
+```
+
 ## See Also
 
 - [SigmaOS-system-services](https://github.com/AaryanSinghChauhan09/SigmaOS-system-services) — system-services — SysV init script catalog and status
