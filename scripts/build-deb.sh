@@ -89,7 +89,7 @@ Section: utils
 Priority: optional
 Depends: libc6
 Description: sysctl(8)-compatible kernel parameter manager
- sysctl(8)-compatible kernel parameter manager
+ SigmaOS component: sysctl(8)-compatible kernel parameter manager
 CTL
 
 PKG_DESC="$(sed -n 's/^Description: //p' "${STAGE}/DEBIAN/control" | head -1)"
