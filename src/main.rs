@@ -1,3 +1,5 @@
+#![forbid(unsafe_code)]
+
 use sigmaos_sysctl::conf::{load_merged, parse_conf, proc_path, read_proc, write_proc};
 use sigmaos_sysctl::SysctlManager;
 use std::path::PathBuf;
