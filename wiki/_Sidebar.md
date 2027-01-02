@@ -1,6 +1,7 @@
 ## SigmaOS-sysctl
 
 - [Home](Home.md)
+- [Development-Plan](Development-Plan.md) — SigmaOS-sysctl — Development Plan
 - [sysctl_Wiki](sysctl_Wiki.md) — SigmaOS-sysctl Component Wiki
 
 ## Fleet
