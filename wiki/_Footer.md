@@ -1,0 +1,1 @@
+**SigmaOS-sysctl** · [Repository](https://github.com/AaryanSinghChauhan09/SigmaOS-sysctl) · [Issues](https://github.com/AaryanSinghChauhan09/SigmaOS-sysctl/issues) · [SigmaOS Wiki](https://github.com/AaryanSinghChauhan09/SigmaOS/wiki)
